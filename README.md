@@ -83,11 +83,43 @@ hostname
 
 ## Step 5: Create a User and Add Your Public Key
 
-```bash
-# Create user
-useradd -m -s /bin/bash pengseang
-usermod -aG sudo pengseang
+### 5.1 Create the user
 
+```bash
+useradd -m -s /bin/bash pengseang
+```
+
+### 5.2 Grant sudo privileges
+
+**sudo (Superuser Do)** is the Linux equivalent of "Run as Administrator" in Windows. It allows a regular user to run commands with root privileges.
+
+There are two ways to add a user as sudo:
+
+**Option A — Add to sudo group:**
+```bash
+usermod -aG sudo pengseang
+```
+
+**Option B — Add to sudoers file (recommended for NOPASSWD):**
+```bash
+# Open sudoers file safely
+sudo visudo
+# OR
+sudo vim /etc/sudoers
+```
+
+Add the following line at the **end of the file**:
+```
+pengseang ALL=(ALL:ALL) NOPASSWD:ALL
+```
+
+> ⚠️ Always add at the **end of the file**. If added in the middle, it may be overwritten by the `sudo` group definition above it.
+
+> `NOPASSWD` means the user can run `sudo` commands without being prompted for a password.
+
+### 5.3 Setup SSH directory and public key
+
+```bash
 # Setup SSH directory
 mkdir -p /home/pengseang/.ssh
 chmod 700 /home/pengseang/.ssh
